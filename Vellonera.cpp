@@ -68,7 +68,10 @@ void Vellonera::OrdenarCanciones()
 void Vellonera::CancionSiguiente()
 {
     if (_primera == NULL)
+    {
+        cout << "No hay canciones en la vellonera." << endl;
         return;
+    }
 
     if (_actual == NULL)
     {
@@ -82,23 +85,29 @@ void Vellonera::CancionSiguiente()
     {
         _actual = _primera;
     }
-
-    if (_actual != NULL)
+    else
     {
-        tiempo duracion = _actual->GetDuracion();
-        cout << "Reproduciendo: " << _actual->GetTitulo() << " - " << _actual->GetArtista()
-             << " (" << duracion.minutos << ":" << duracion.segundos << ")" << endl;
+        cout << "Ya esta en la ultima cancion. Active la repeticion para volver al inicio." << endl;
+        return;
     }
+
+    tiempo duracion = _actual->GetDuracion();
+    cout << "Reproduciendo: " << _actual->GetTitulo() << " " << _actual->GetArtista()
+         << " (" << duracion.minutos << ":" << duracion.segundos << ")" << endl;
 }
 
 void Vellonera::CancionAnterior()
 {
     if (_primera == NULL)
+    {
+        cout << "No hay canciones en la vellonera." << endl;
         return;
+    }
 
     if (_actual == NULL)
     {
-        _actual = _ultima;
+        cout << "No hay ninguna cancion reproduciendose en este momento." << endl;
+        return;
     }
     else if (_actual->GetAnterior() != NULL)
     {
@@ -108,13 +117,15 @@ void Vellonera::CancionAnterior()
     {
         _actual = _ultima;
     }
-
-    if (_actual != NULL)
+    else
     {
-        tiempo duracion = _actual->GetDuracion();
-        cout << "Reproduciendo: " << _actual->GetTitulo() << " - " << _actual->GetArtista()
-             << " (" << duracion.minutos << ":" << duracion.segundos << ")" << endl;
+        cout << "Ya esta en la primera cancion. Active la repeticion para ir al final." << endl;
+        return;
     }
+
+    tiempo duracion = _actual->GetDuracion();
+    cout << "Reproduciendo: " << _actual->GetTitulo() << " " << _actual->GetArtista()
+         << " (" << duracion.minutos << ":" << duracion.segundos << ")" << endl;
 }
 
 bool Vellonera::Eliminar(int indice)
